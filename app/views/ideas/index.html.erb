@@ -1,0 +1,33 @@
+<div class="header container">
+  <h1>💡 Microforum - Ideas</h1>
+  <div class="cta">
+    <%= link_to "➕ New Idea", new_idea_path, class: "btn" %>
+  </div>
+</div>
+
+<div class="container grid">
+  <div class="feed">
+    <% if @ideas.any? %>
+      <% @ideas.each do |idea| %>
+        <div class="card">
+          <h2 class="title"><%= link_to idea.title, idea_path(idea) %></h2>
+          <p class="body"><%= truncate(idea.body, length: 350) %></p>
+          <div class="meta">
+            <span class="badge">Idea</span>
+            <span class="light">Posted <%= time_ago_in_words(idea.created_at) %> ago</span>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="empty">No ideas yet. Be the first to post!</div>
+    <% end %>
+  </div>
+
+  <aside class="sidebar">
+    <div class="panel">
+      <h3>🔥 Most Discussed</h3>
+      <p class="light">Top ideas by comment count will show here</p>
+      <!-- later tum yaha most discussed ideas ka loop daal sakti ho -->
+    </div>
+  </aside>
+</div>

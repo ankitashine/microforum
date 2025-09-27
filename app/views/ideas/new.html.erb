@@ -1,0 +1,18 @@
+<div class="container">
+  <div class="card">
+    <h1>Post a New Idea</h1>
+    <%= form_with model: @idea do |f| %>
+      <div class="form-row">
+        <label>Title</label>
+        <%= f.text_field :title, placeholder: "Enter idea title" %>
+      </div>
+      <div class="form-row">
+        <label>Description</label>
+        <%= f.text_area :body, placeholder: "Describe your idea..." %>
+      </div>
+      <div class="form-actions">
+        <%= f.submit "Post Idea", class: "btn" %>
+      </div>
+    <% end %>
+  </div>
+</div>

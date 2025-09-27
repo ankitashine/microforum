@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="card">
+    <h1 class="title"><%= @idea.title %></h1>
+    <p class="body"><%= @idea.body %></p>
+    <div class="meta">
+      <span class="badge">Idea</span>
+      <span class="light">Posted <%= time_ago_in_words(@idea.created_at) %> ago</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💬 Comments</h2>
+    <div class="comments">
+      <% @comments.each do |comment| %>
+        <div class="comment">
+          <p class="c-body"><%= comment.body %></p>
+          <div class="c-meta">Posted <%= time_ago_in_words(comment.created_at) %> ago</div>
+        </div>
+      <% end %>
+    </div>
+
+    <h3>Add Comment</h3>
+    <%= form_with model: [@idea, @comment] do |f| %>
+      <div class="form-row">
+        <%= f.text_area :body, placeholder: "Write your comment here..." %>
+      </div>
+      <div class="form-actions">
+        <%= f.submit "Add Comment", class: "btn small" %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="form-actions" style="margin-top:12px;">
+    <%= link_to "⬅ Back to Ideas", ideas_path, class: "btn ghost small" %>
+  </div>
+</div>
